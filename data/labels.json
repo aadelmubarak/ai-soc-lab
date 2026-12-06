@@ -1,0 +1,188 @@
+[
+ {
+  "name": "Fast password guessing",
+  "expected": "password_guessing",
+  "events": [
+   "evt-001",
+   "evt-002",
+   "evt-003",
+   "evt-004",
+   "evt-005",
+   "evt-006",
+   "evt-007",
+   "evt-008"
+  ]
+ },
+ {
+  "name": "Password guessed successfully",
+  "expected": "password_guessing",
+  "events": [
+   "evt-009",
+   "evt-010",
+   "evt-011",
+   "evt-012",
+   "evt-013",
+   "evt-014",
+   "evt-015"
+  ]
+ },
+ {
+  "name": "Slow password guessing",
+  "expected": "password_guessing",
+  "events": [
+   "evt-016",
+   "evt-017",
+   "evt-018",
+   "evt-019",
+   "evt-020",
+   "evt-021",
+   "evt-022",
+   "evt-023",
+   "evt-024",
+   "evt-025"
+  ]
+ },
+ {
+  "name": "New administrator",
+  "expected": "new_admin",
+  "events": [
+   "evt-026"
+  ]
+ },
+ {
+  "name": "New administrator, German Windows",
+  "expected": "new_admin",
+  "events": [
+   "evt-027"
+  ]
+ },
+ {
+  "name": "Encoded PowerShell",
+  "expected": "suspicious_powershell",
+  "events": [
+   "evt-028"
+  ]
+ },
+ {
+  "name": "PowerShell download",
+  "expected": "suspicious_powershell",
+  "events": [
+   "evt-029"
+  ]
+ },
+ {
+  "name": "Obfuscated PowerShell",
+  "expected": "suspicious_powershell",
+  "events": [
+   "evt-030"
+  ]
+ },
+ {
+  "name": "Service in Temp folder",
+  "expected": "suspicious_service",
+  "events": [
+   "evt-031"
+  ]
+ },
+ {
+  "name": "Service running cmd",
+  "expected": "suspicious_service",
+  "events": [
+   "evt-032"
+  ]
+ },
+ {
+  "name": "Security log cleared",
+  "expected": "log_cleared",
+  "events": [
+   "evt-033"
+  ]
+ },
+ {
+  "name": "System log cleared",
+  "expected": "log_cleared",
+  "events": [
+   "evt-034"
+  ]
+ },
+ {
+  "name": "Mistyped password",
+  "expected": null,
+  "events": [
+   "evt-035",
+   "evt-036",
+   "evt-037"
+  ]
+ },
+ {
+  "name": "Four typos, then success",
+  "expected": null,
+  "events": [
+   "evt-038",
+   "evt-039",
+   "evt-040",
+   "evt-041",
+   "evt-042"
+  ]
+ },
+ {
+  "name": "User added to Users",
+  "expected": null,
+  "events": [
+   "evt-043"
+  ]
+ },
+ {
+  "name": "Normal script",
+  "expected": null,
+  "events": [
+   "evt-044"
+  ]
+ },
+ {
+  "name": "Normal command",
+  "expected": null,
+  "events": [
+   "evt-045"
+  ]
+ },
+ {
+  "name": "Hidden backup script",
+  "expected": null,
+  "events": [
+   "evt-046"
+  ]
+ },
+ {
+  "name": "Normal service",
+  "expected": null,
+  "events": [
+   "evt-047"
+  ]
+ },
+ {
+  "name": "Per-user app service",
+  "expected": null,
+  "events": [
+   "evt-048"
+  ]
+ },
+ {
+  "name": "Driver service",
+  "expected": null,
+  "events": [
+   "evt-049"
+  ]
+ },
+ {
+  "name": "Normal logons",
+  "expected": null,
+  "events": [
+   "evt-050",
+   "evt-051",
+   "evt-052",
+   "evt-053",
+   "evt-054"
+  ]
+ }
+]

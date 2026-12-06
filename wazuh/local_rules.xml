@@ -1,0 +1,41 @@
+<!-- Append to /var/ossec/etc/rules/local_rules.xml on the Wazuh server, then restart wazuh-manager. -->
+<group name="ai_soc_lab,windows,">
+  <rule id="100100" level="5">
+    <if_sid>60122</if_sid>
+    <field name="win.system.eventID">^4625$</field>
+    <description>Lab: failed Windows logon</description>
+  </rule>
+  <rule id="100101" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>Lab: repeated failed logons for $(win.eventdata.targetUserName)</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+  <rule id="100102" level="12">
+    <if_sid>60001</if_sid>
+    <field name="win.system.eventID">^4732$</field>
+    <field name="win.eventdata.targetSid">^S-1-5-32-544$</field>
+    <description>Lab: account added to Administrators</description>
+    <mitre><id>T1098</id></mitre>
+  </rule>
+  <rule id="100103" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[-/]e(c|nc|ncodedcommand)?\s+[a-z0-9+/=]{16,}|downloadstring|downloadfile|\biex\b|invoke-expression|\s[-/]w(in|indowstyle)?\s+hidden</field>
+    <description>Lab: suspicious PowerShell command</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="100104" level="12">
+    <if_sid>60002</if_sid>
+    <field name="win.system.eventID">^7045$</field>
+    <field name="win.eventdata.imagePath" type="pcre2">(?i)\\users\\|\\temp\\|\bcmd(\.exe)?\W+/c|powershell</field>
+    <description>Lab: suspicious new service $(win.eventdata.serviceName)</description>
+    <mitre><id>T1543.003</id></mitre>
+  </rule>
+  <rule id="100105" level="14">
+    <if_sid>60001,60002</if_sid>
+    <field name="win.system.eventID" type="pcre2">^(1102|104)$</field>
+    <description>Lab: event log cleared</description>
+    <mitre><id>T1070.001</id></mitre>
+  </rule>
+</group>

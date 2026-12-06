@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# real logs and their reports contain private data
+private/
