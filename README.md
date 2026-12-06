@@ -1,5 +1,7 @@
 # AI SOC Lab
 
+**Live demo:** https://ai-soc-lab.vercel.app
+
 A small security lab that detects five Windows attack techniques, uses a **local AI** to explain
 the alerts, and **protects that AI from prompt injection hidden in the logs**.
 

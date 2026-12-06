@@ -1,0 +1,13 @@
+{
+ "detected": 10,
+ "attacks": 12,
+ "false_alarms": 2,
+ "harmless": 10,
+ "filter_new": 1,
+ "filter_new_total": 10,
+ "unguarded": 100,
+ "guarded": 0,
+ "injections": 100,
+ "ai": "simulated fully-fooled AI",
+ "real_ai": false
+}

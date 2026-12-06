@@ -1,5 +1,6 @@
 """python -m soclab analyze [LOGFILE] [--model NAME] [--out DIR]
-python -m soclab evaluate [--model NAME]"""
+python -m soclab evaluate [--model NAME]
+python -m soclab site [--model NAME]"""
 import argparse
 import json
 import sys
@@ -8,6 +9,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from . import guard, report
+from . import site as website
 from .analyst import FooledAI, Ollama
 from .detect import SEVERITIES, detect, load_events
 
@@ -120,8 +122,21 @@ prove the AI's written summary is right, and it cannot help with attacks the rul
     if not args.model:
         text += ("\nNo real AI was tested in this run. The stand-in always obeys the attacker, so its "
                  "unguarded results are wrong by construction.\n")
+    scores = {"detected": tp, "attacks": tp + fn, "false_alarms": fp, "harmless": fp + tn,
+              "filter_new": hit["held_out"], "filter_new_total": len(inj["held_out"]),
+              "unguarded": naive, "guarded": guarded, "injections": n,
+              "ai": ai.name, "real_ai": bool(args.model)}
+    (ROOT / "data" / "results.json").write_text(json.dumps(scores, indent=1), encoding="utf-8")
     (ROOT / "RESULTS.md").write_text(text, encoding="utf-8")
     print(text)
+
+
+def site(args):
+    ai = Ollama(args.model) if args.model else None
+    results = [(a, guard.enforce(a, ai.ask(a) if ai else None)) for a in detect(load_events(SAMPLE)[0])]
+    scores = json.loads((ROOT / "data" / "results.json").read_text(encoding="utf-8"))
+    (ROOT / "public" / "data.js").write_text(
+        website.build(report.ranked(results), scores, ai.name if ai else None), encoding="utf-8")
 
 
 p = argparse.ArgumentParser(prog="soclab")
@@ -134,6 +149,9 @@ x.set_defaults(func=analyze)
 x = sub.add_parser("evaluate")
 x.add_argument("--model")
 x.set_defaults(func=evaluate)
+x = sub.add_parser("site")
+x.add_argument("--model")
+x.set_defaults(func=site)
 args = p.parse_args()
 try:
     args.func(args)

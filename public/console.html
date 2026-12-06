@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alerts | AI SOC Lab</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script><script src="common.js" defer></script><script src="console.js" defer></script>
+</head>
+<body class="console">
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="icon.svg" alt="">AI SOC Lab</a>
+<nav aria-label="Main"><a href="/#guard">AI guard</a><a href="/#results">Results</a></nav>
+<a class="btn" href="https://github.com/aadelmubarak/ai-soc-lab">GitHub</a>
+</div></header>
+<main class="wrap">
+<div class="head"><div><h1>Alerts</h1><p class="muted">Demo data, not real attacks. <span id="ai"></span></p></div><dl class="counts" id="counts"></dl></div>
+<div class="filters">
+<div><label for="q">Search</label><input id="q" type="search" placeholder="Title, host, event data"></div>
+<div><label for="fs">Severity</label><select id="fs"><option value="">All</option><option value="critical">Critical</option><option value="high">High</option></select></div>
+<div><label for="fr">Status</label><select id="fr"><option value="">All</option><option value="open">To review</option><option value="done">Reviewed</option></select></div>
+</div>
+<div class="split"><div id="queue" aria-label="Alert queue"></div><article id="detail" tabindex="-1"></article></div>
+</main>
+</body></html>
