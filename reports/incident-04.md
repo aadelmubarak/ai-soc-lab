@@ -8,7 +8,7 @@
 
 ## Summary
 
-No AI summary. Review the evidence below.
+Repeated failed logon attempts from a single IP address with the same username, indicating potential password guessing or brute-force attack.
 
 ## Suggested actions
 

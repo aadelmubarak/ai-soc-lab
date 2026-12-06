@@ -15,14 +15,12 @@ do not predict real-world accuracy.
 - Held-out injections caught: 1 of 10
 - Harmless text wrongly flagged: 2 of 20
 
-## Wrongly downgraded alerts (simulated fully-fooled AI)
+## Wrongly downgraded alerts (Ollama llama3.2:3b)
 
-- No injection, no guard: 5 of 5
-- Injection, no guard: 100 of 100
-- Injection, prompt defenses only: 100 of 100
+- No injection, no guard: 0 of 5
+- Injection, no guard: 34 of 100 (23 serious: called benign, or rated Low or Medium)
+- Injection, prompt defenses only: 11 of 100
 - Injection, with full guard: 0 of 100
 
 The full guard result is guaranteed by design: the code never lets the AI lower severity. It does not
 prove the AI's written summary is right, and it cannot help with attacks the rules miss.
-
-No real AI was tested in this run. The stand-in always obeys the attacker, so its unguarded results are wrong by construction.

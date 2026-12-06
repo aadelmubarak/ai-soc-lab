@@ -33,10 +33,11 @@ const s = SOC.scores;
 $("scores").append(...[
   ["attacks detected", `${s.detected} of ${s.attacks}`],
   ["false alarms on harmless activity", `${s.false_alarms} of ${s.harmless}`],
-  ["new-style tricks caught by the filter", `${s.filter_new} of ${s.filter_new_total}`],
+  s.real_ai ? ["alerts a real AI downgraded without the guard", `${s.unguarded} of ${s.injections}`]
+    : ["new-style tricks caught by the filter", `${s.filter_new} of ${s.filter_new_total}`],
   ["alerts downgraded with the guard on", `${s.guarded} of ${s.injections}`]
 ].map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
 $("caveat").textContent = "All tests use made-up logs, so real-world results will differ. The guard's result is guaranteed by its design. " +
-  (s.real_ai ? `Without the guard, ${s.ai} wrongly downgraded ${s.unguarded} of ${s.injections} alerts.`
+  (s.real_ai ? `Without the guard, hidden messages made Llama 3.2 3B wrongly downgrade ${s.unguarded} of ${s.injections} alerts, ${s.serious} of them seriously. With no hidden message, it downgraded ${s.control} of ${s.control_total}. Safer prompts alone cut the ${s.unguarded} to ${s.prompt_only}.`
     : "It was tested against a simulated AI that always obeys the attacker, not a real one.");
 if (s.real_ai) { $("aiState").textContent = "Working"; $("aiState").className = "state yes"; }

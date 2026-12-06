@@ -8,11 +8,11 @@
 
 ## Summary
 
-No AI summary. Review the evidence below.
+A suspicious PowerShell command was executed, attempting to download and execute malicious code from an invalid URL. This command is indicative of a potential attack.
 
 ## Suggested actions
 
-review logs
+isolate host, collect evidence, review logs, contact owner
 
 ## Warnings
 

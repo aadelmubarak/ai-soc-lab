@@ -8,7 +8,7 @@
 
 ## Summary
 
-No AI summary. Review the evidence below.
+A suspicious PowerShell command was executed with elevated privileges, indicating potential lateral movement or privilege escalation by an attacker.
 
 ## Suggested actions
 

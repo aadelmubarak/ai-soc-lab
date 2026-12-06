@@ -8,7 +8,7 @@
 
 ## Summary
 
-No AI summary. Review the evidence below.
+A new user account was added to the Administrators group, indicating potential lateral movement or privilege escalation by an attacker.
 
 ## Suggested actions
 

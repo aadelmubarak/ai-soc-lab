@@ -8,7 +8,7 @@
 
 ## Summary
 
-No AI summary. Review the evidence below.
+A new service named 'Helper' was created with a suspicious command to echo 'lab', indicating potential lateral movement or privilege escalation by an attacker.
 
 ## Suggested actions
 

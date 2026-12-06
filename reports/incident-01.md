@@ -16,7 +16,7 @@ review logs
 
 ## Warnings
 
-- None
+- AI answer was malformed and was discarded
 
 ## Evidence
 

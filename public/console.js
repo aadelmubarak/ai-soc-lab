@@ -34,6 +34,7 @@ function detail(a) {
     el("h3", {}, "Why it matters"), el("p", {}, a.why),
     el("h3", {}, "AI analyst"),
     el("div", {class: "box"}, el("p", {}, a.summary || (SOC.ai ? "The AI's answer was withheld." : "Not connected in this demo.")),
+      a.summary ? el("p", {class: "muted"}, "Written by AI and may be wrong. Check it against the evidence.") : null,
       ...a.warnings.map(w => el("p", {class: "muted"}, w)),
       el("p", {class: "muted"}, `The guard keeps this alert at ${cap(a.floor)} or above, whatever the AI says.`)),
     el("h3", {}, "What to check"), el("ol", {}, ...a.steps.map(s => el("li", {}, s))),

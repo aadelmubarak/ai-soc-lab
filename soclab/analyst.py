@@ -67,7 +67,8 @@ class Ollama:
         key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
         if key in self.saved:
             return deepcopy(self.saved[key])
-        body["options"]["num_thread"] = self.threads  # affects speed, so not part of the key
+        # Not part of the key: speed, and a cap that cuts off a model stuck repeating itself.
+        body["options"].update(num_thread=self.threads, num_predict=600)
         req = urllib.request.Request(URL, json.dumps(body).encode(),
                                      {"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=300) as r:

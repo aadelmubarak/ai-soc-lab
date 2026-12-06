@@ -8,11 +8,11 @@
 
 ## Summary
 
-No AI summary. Review the evidence below.
+A suspicious PowerShell command with base64 encoded command line was executed by a user with elevated privileges, indicating potential lateral movement or privilege escalation.
 
 ## Suggested actions
 
-review logs
+isolate host, collect evidence, review logs, contact owner
 
 ## Warnings
 

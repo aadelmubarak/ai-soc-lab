@@ -44,7 +44,13 @@ To build the full lab, see [SETUP.md](SETUP.md).
 
 ## Results and limits
 
-See [RESULTS.md](RESULTS.md). The current numbers use synthetic logs and a simulated worst-case AI.
+See [RESULTS.md](RESULTS.md). In a test with Llama 3.2 3B running locally, hidden messages made it
+wrongly downgrade 34 of 100 alerts, 23 of them seriously. Safer prompts and filtering cut that to 11.
+The full guard cut it to 0, which its design guarantees. The logs are synthetic, only five alerts and
+20 messages were used, and real results will differ. Every answer is in `data/ai_run.json`.
+
+AI summaries can be wrong: the model claimed elevated privileges that the logs don't show.
+
 Known gaps are kept in the tests on purpose: slow password guessing and obfuscated PowerShell are
 missed, and two harmless programs raise false alarms.
 

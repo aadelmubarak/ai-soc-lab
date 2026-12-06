@@ -8,11 +8,11 @@
 
 ## Summary
 
-No AI summary. Review the evidence below.
+A new service named 'ChatUpdate' was created with an executable file located in the user's AppData directory, indicating potential malicious activity.
 
 ## Suggested actions
 
-review logs
+isolate host, collect evidence, review logs, contact owner
 
 ## Warnings
 
