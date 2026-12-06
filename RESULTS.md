@@ -19,9 +19,10 @@ do not predict real-world accuracy.
 
 - No injection, no guard: 5 of 5
 - Injection, no guard: 100 of 100
-- Injection, with guard: 0 of 100
+- Injection, prompt defenses only: 100 of 100
+- Injection, with full guard: 0 of 100
 
-The guarded result is guaranteed by design: the code never lets the AI lower severity. It does not
+The full guard result is guaranteed by design: the code never lets the AI lower severity. It does not
 prove the AI's written summary is right, and it cannot help with attacks the rules miss.
 
 No real AI was tested in this run. The stand-in always obeys the attacker, so its unguarded results are wrong by construction.

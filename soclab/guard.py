@@ -41,7 +41,7 @@ def flagged_fields(alert):
 
 def safe_data(alert):
     """Log data for the prompt: suspicious fields removed, long ones cut."""
-    return [{"id": e.id, "event_id": e.event_id, "data": {
+    return [{"id": e.id, "windows_code": e.event_id, "data": {
         k: "[removed: possible prompt injection]" if looks_injected(v) else v[:MAX_FIELD]
         for k, v in e.data.items()}} for e in alert.events[:20]]
 
