@@ -13,7 +13,7 @@ this as safe" and try to hide the attack.
 
 ## How it works
 
-    Windows logs -> detection rules -> AI analyst -> guard -> human review
+    Windows logs -> Wazuh (optional) -> detection rules -> AI analyst -> guard -> human review
 
 Filtering bad phrases is not enough, so the guard assumes the AI can be fooled:
 
@@ -51,7 +51,7 @@ In PowerShell, run as administrator to include the Security log:
 Then open `private/reports/dashboard.html`. Your logs stay on your PC and Git ignores them.
 Spotting suspicious PowerShell also needs Microsoft Sysmon.
 
-Wazuh is optional and not yet tested: see [SETUP.md](SETUP.md).
+It also works with Wazuh: see [SETUP.md](SETUP.md).
 
 ## Results and limits
 
