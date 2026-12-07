@@ -13,7 +13,7 @@ this as safe" and try to hide the attack.
 
 ## How it works
 
-    Windows VM -> Wazuh (SIEM) -> detection rules -> AI analyst -> guard -> human review
+    Windows logs -> detection rules -> AI analyst -> guard -> human review
 
 Filtering bad phrases is not enough, so the guard assumes the AI can be fooled:
 
@@ -40,7 +40,18 @@ Needs Python 3.11 or newer and nothing else.
     python -m soclab evaluate
 
 Then open `reports/dashboard.html`. With Ollama running, add `--model MODEL_NAME`.
-To build the full lab, see [SETUP.md](SETUP.md).
+
+## Check your own Windows PC
+
+In PowerShell, run as administrator to include the Security log:
+
+    powershell -ExecutionPolicy Bypass -File lab/Collect-Logs.ps1 -Days 7
+    python -m soclab analyze private/windows.json
+
+Then open `private/reports/dashboard.html`. Your logs stay on your PC and Git ignores them.
+Spotting suspicious PowerShell also needs Microsoft Sysmon.
+
+Wazuh is optional and not yet tested: see [SETUP.md](SETUP.md).
 
 ## Results and limits
 

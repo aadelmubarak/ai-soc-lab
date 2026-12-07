@@ -1,4 +1,6 @@
-# Full lab setup
+# Optional: Wazuh lab
+
+The project works without this. It adds a full SIEM and a safe place to simulate attacks.
 
 **Status: not yet tested on live VMs.** Check each step as you go.
 
